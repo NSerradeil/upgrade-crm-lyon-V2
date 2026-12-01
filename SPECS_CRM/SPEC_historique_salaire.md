@@ -1,6 +1,6 @@
 # SPEC : historique des salaires (fiche collaborateur) : V2 de l'onglet Agence
 
-Statut : spécifiée, décisions tranchées le 2026-12-01, maquette `maquette_historique_salaire.html` à valider par Nicolas, puis codage en session CRM (demandé le 2026-12-01). Le point « Historique des changements de salaire/CJM
+Statut : spécifiée, décisions tranchées le 2026-12-01, maquette `maquette_historique_salaire.html` VALIDÉE par Nicolas le 01/12/2026, puis codage en session CRM (demandé le 2026-12-01). Le point « Historique des changements de salaire/CJM
 (`contacts_remuneration_log`) » était classé « Exclus (V2) » dans `SPEC_agence_effectifs.md` : on y est.
 
 ## Besoin (mots de Nicolas)

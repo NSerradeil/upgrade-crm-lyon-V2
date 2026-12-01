@@ -133,8 +133,8 @@ tailwind.config = {
 
   tr[data-detail]:hover { box-shadow: inset 3px 0 0 #FFE500; }
 
-  /* Historique des salaires (fiche collaborateur, db/69) — repris de SPECS_CRM/maquette_historique_salaire.html.
-     Maquette pas encore validée officiellement : tout le visuel est ici (préfixe .hs-), facile à retoucher. */
+  /* Historique des salaires (fiche collaborateur, db/69) — repris de SPECS_CRM/maquette_historique_salaire.html
+     (maquette validée par Nicolas le 01/12/2026). Tout le visuel est ici (préfixe .hs-). */
   .hs { --hs-line:#E5E5E5; --hs-muted:#6B7280; --hs-soft:#F6F6F8; --hs-up:#17805A; --hs-down:#B4361D; --hs-next:#3F6FE0; color:#1C1F35; }
   .hs-lbl { font-size:10px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--hs-muted); margin-bottom:4px; }
   .hs-h3 { margin:0; font-size:11px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:#1C1F35; }
@@ -4356,8 +4356,8 @@ function PositionnerModal({ contact, besoins, comptes, profile, onClose, onSaved
   );
 }
 // ── Historique des salaires (SPEC_historique_salaire.md, db/69) ─────────────────────────────────────────
-// Visuel = SPECS_CRM/maquette_historique_salaire.html (classes .hs-* dans le <style> du haut). Maquette pas encore
-// validée officiellement par Nicolas : les libellés sont regroupés dans HS_TXT et le style dans les classes .hs-*.
+// Visuel = SPECS_CRM/maquette_historique_salaire.html, validée par Nicolas le 01/12/2026 (classes .hs-* dans le
+// <style> du haut, libellés dans HS_TXT). Seul ajout : bouton « Annuler » sur une ligne « À venir » (crm_annuler_salaire_a_venir).
 const HS_TXT={
   titre:'Évolution du salaire', bouton:'Modifier le salaire', enregistrer:'Enregistrer le salaire', annuler:'Annuler',
   motifs:['Augmentation annuelle','Promotion','Rattrapage','Correction de saisie','Autre'],
