@@ -264,9 +264,41 @@
     return { tauxM, tauxAnn, joursYTD, coutYTD, idxAff, fallbackM1: !courantRempli && idxAff !== curMonthIdx, nbCourant: parMois(idxAff).length, parMois, effectif };
   }
 
+  // ── Historique des salaires (SPEC_historique_salaire.md, db/69) ──────────────────────────────
+  // Lignes de contacts_remuneration_log → frise prête à afficher. Pur, testé (tests/historique-salaire.test.mjs).
+  const variationPct = (a, b) => (a == null || b == null || Number(a) === 0) ? null : ((Number(b) - Number(a)) / Number(a)) * 100;
+  function friseSalaire(rows) {
+    const num = (x) => (x == null ? null : Number(x));
+    const vis = (rows || []).filter((r) => !r.annule_le).slice()
+      .sort((a, b) => (d0(b.date_effet).localeCompare(d0(a.date_effet))) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    let actuelPose = false;
+    return vis.map((r) => {
+      const sa = num(r.salaire_ancien), sn = num(r.salaire_nouveau);
+      const type = sn == null ? 'efface' : (sa != null && sa === sn ? 'cjm' : 'salaire');
+      const aVenir = !r.applique_le;
+      let actuel = false;
+      if (!aVenir && !actuelPose && type !== 'cjm') { actuel = true; actuelPose = true; }
+      const pct = type === 'cjm' ? variationPct(r.cjm_ancien, r.cjm_nouveau) : variationPct(sa, sn);
+      return Object.assign({}, r, { type, aVenir, actuel, pct, salaire_ancien: sa, salaire_nouveau: sn,
+        cjm_ancien: num(r.cjm_ancien), cjm_nouveau: num(r.cjm_nouveau) });
+    });
+  }
+  // Résumé : variation totale entre le premier et le dernier salaire EN PLACE (hors « à venir »), et date du premier.
+  function resumeSalaire(frise) {
+    const pts = (frise || []).filter((l) => !l.aVenir && l.type === 'salaire');
+    if (pts.length < 2) return null;
+    const prem = pts[pts.length - 1], der = pts[0];
+    const pct = variationPct(prem.salaire_nouveau, der.salaire_nouveau);
+    return pct == null ? null : { pct, depuis: d0(prem.date_effet) };
+  }
+  // Points de la courbe en escalier (ordre chronologique) ; la courbe ne s'affiche qu'à partir de 3 points.
+  const pointsCourbeSalaire = (frise) => (frise || []).filter((l) => l.type === 'salaire')
+    .map((l) => ({ date: d0(l.date_effet), salaire: l.salaire_nouveau, aVenir: l.aVenir })).reverse();
+
   const AgenceCalc = { MANAGER_TRIGRAMMES, METIERS, RESPONSABILITES, EST_PARTNER, optionsPartners, seuilMarge, sousSeuil, CDI_STATUTS, ST_STATUTS, CONSULTANT_STATUTS_AGENCE, estAncienCollab, statutAgence, ALERTE_PREFIX, COL,
     cjmFromSalaire, joursEntre, fmtJJMM, fmtJJMMAAAA, fmtJ, computeCollab, etatDispo, margeStyle, computeKpis, prochainJourOuvre930, planAlertes,
-    arriveesSortiesParMois, tranchesTjm, tranchesMarge, tjmMargeParMois, intercoStats };
+    arriveesSortiesParMois, tranchesTjm, tranchesMarge, tjmMargeParMois, intercoStats,
+    variationPct, friseSalaire, resumeSalaire, pointsCourbeSalaire };
   root.AgenceCalc = AgenceCalc;
   if (typeof module !== 'undefined' && module.exports) module.exports = AgenceCalc;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

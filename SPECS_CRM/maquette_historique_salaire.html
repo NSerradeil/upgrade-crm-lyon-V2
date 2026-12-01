@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : évolution du salaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --midnight:#1C1F35; --signal:#FF3D2E; --line:#E5E5E5; --muted:#6B7280; --soft:#F6F6F8;
+    --up:#17805A; --down:#B4361D; --next:#3F6FE0;
+  }
+  @media (prefers-color-scheme: dark){ body{background:#0f1120} }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Outfit',sans-serif;color:var(--midnight);background:#1b1d2e;padding:24px 16px 64px;min-height:100vh}
+  .toolbar{max-width:640px;margin:0 auto 16px;display:flex;gap:8px;flex-wrap:wrap;color:#fff;font-size:13px;align-items:center}
+  .toolbar b{font-weight:600;margin-right:4px}
+  .toolbar button{font:inherit;font-size:13px;padding:6px 10px;border:1.5px solid #fff3;background:transparent;color:#fff;cursor:pointer}
+  .toolbar button[aria-pressed="true"]{background:#fff;color:var(--midnight)}
+  .sheet{max-width:640px;margin:0 auto;background:#fff;padding:28px 28px 32px}
+  h3{margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--midnight)}
+  .rule{border:0;border-top:2px solid var(--line);margin:22px 0}
+  .lbl{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+
+  /* ligne salaire + CJM */
+  .remu{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end}
+  .remu .val{font-size:26px;font-weight:700;line-height:1.1}
+  .remu .val small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+  .remu .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .btn{font:inherit;font-size:14px;font-weight:600;padding:10px 16px;cursor:pointer;border:2px solid var(--midnight);background:#fff;color:var(--midnight);transition:transform .12s, box-shadow .12s}
+  .btn.primary{background:var(--midnight);color:#fff;box-shadow:4px 4px 0 var(--signal)}
+  .btn.primary:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--signal)}
+  .btn.primary:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--signal)}
+  .btn.ghost:hover{background:var(--soft)}
+  .btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--next);outline-offset:2px}
+  .btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+
+  /* formulaire */
+  .form{margin-top:18px;border:2px solid var(--midnight);padding:18px;background:var(--soft)}
+  .form[hidden]{display:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column}
+  input,select{font:inherit;font-size:14px;padding:10px 12px;border:2px solid var(--line);background:#fff;color:var(--midnight);width:100%;border-radius:0}
+  input:focus,select:focus{border-color:var(--midnight);outline:none}
+  input:focus-visible,select:focus-visible{outline:3px solid var(--next);outline-offset:2px}
+  .preview{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--midnight);background:#fff}
+  .preview>div{padding:12px 14px}
+  .preview>div+div{border-left:2px solid var(--line)}
+  .arrow{display:flex;align-items:baseline;gap:8px;font-size:18px;font-weight:700;flex-wrap:wrap}
+  .arrow s{font-weight:400;color:var(--muted);font-size:14px}
+  .delta{font-size:12px;font-weight:700;padding:2px 6px}
+  .delta.up{color:var(--up);background:#E6F4EE}
+  .delta.down{color:var(--down);background:#FBE9E5}
+  .delta.flat{color:var(--muted);background:#EEE}
+  .notice{margin-top:12px;font-size:13px;padding:9px 12px;border-left:4px solid var(--next);background:#fff}
+  .notice.warn{border-color:var(--signal)}
+  .actions{margin-top:16px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  .err{color:var(--down);font-size:12px;margin-top:4px;min-height:16px}
+
+  /* évolution */
+  .evo-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .evo-head .sum{font-size:13px;color:var(--muted)}
+  .chart{margin:6px 0 18px;border:2px solid var(--line);padding:10px 12px 6px}
+  .chart svg{display:block;width:100%;height:auto}
+  .chart text{font-family:'Outfit',sans-serif;font-size:11px;fill:var(--muted)}
+  ol.tl{list-style:none;margin:0;padding:0;position:relative}
+  ol.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl li{position:relative;padding:0 0 20px 34px}
+  .tl li:last-child{padding-bottom:0}
+  .tl .dot{position:absolute;left:0;top:4px;width:16px;height:16px;background:var(--midnight);border:3px solid #fff;box-shadow:0 0 0 2px var(--midnight)}
+  .tl li.cur .dot{background:var(--signal);box-shadow:0 0 0 2px var(--midnight)}
+  .tl li.next .dot{background:#fff;box-shadow:0 0 0 2px var(--next);border:3px solid #fff;outline:0}
+  .tl li.next .dot::after{content:"";position:absolute;inset:2px;border:2px dashed var(--next)}
+  .tl .row1{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .tl .date{font-weight:700;font-size:15px}
+  .tag{font-size:11px;font-weight:700;padding:2px 6px;background:var(--midnight);color:#fff}
+  .tag.next{background:var(--next)}
+  .tl .amt{margin-top:4px;font-size:15px}
+  .tl .amt s{color:var(--muted)}
+  .tl .meta{margin-top:2px;font-size:13px;color:var(--muted)}
+  .empty{border:2px dashed var(--line);padding:18px;font-size:14px;color:var(--muted)}
+  .empty b{color:var(--midnight);display:block;margin-bottom:2px}
+  .manual{margin-top:12px;font-size:13px;color:var(--muted)}
+  .note{max-width:640px;margin:14px auto 0;color:#cfd2e6;font-size:12px}
+  @media (max-width:560px){
+    .sheet{padding:20px 16px 24px}
+    .remu{grid-template-columns:1fr 1fr}.remu .btn{grid-column:1/-1}
+    .grid2,.preview{grid-template-columns:1fr}.preview>div+div{border-left:0;border-top:2px solid var(--line)}
+  }
+  @media (prefers-reduced-motion: reduce){ .btn{transition:none} }
+</style>
+</head>
+<body>
+
+<div class="toolbar" role="group" aria-label="États de la maquette">
+  <b>Voir :</b>
+  <button type="button" data-etat="historique" aria-pressed="true">Avec historique</button>
+  <button type="button" data-etat="vide" aria-pressed="false">Sans historique</button>
+  <button type="button" data-etat="manuel" aria-pressed="false">CJM saisi à la main</button>
+</div>
+
+<main class="sheet" aria-label="Fiche collaborateur (extrait)">
+  <h3>Collaborateur</h3>
+
+  <section aria-labelledby="t-remu">
+    <div class="remu">
+      <div>
+        <div class="lbl" id="t-remu">Salaire brut annuel</div>
+        <div class="val" id="v-salaire">33 995 <small>€</small></div>
+        <div class="hint" id="h-salaire">Depuis le 01/01/2026</div>
+      </div>
+      <div>
+        <div class="lbl">CJM par jour</div>
+        <div class="val" id="v-cjm">268,78 <small>€</small></div>
+        <div class="hint" id="h-cjm">Calculé : salaire / 215 × 1,7</div>
+      </div>
+      <button class="btn ghost" id="b-ouvrir" type="button" aria-expanded="false" aria-controls="form">Modifier le salaire</button>
+    </div>
+
+    <form class="form" id="form" hidden novalidate>
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="f-salaire">Nouveau salaire brut annuel (€)</label>
+          <input id="f-salaire" type="number" inputmode="decimal" min="1" step="1" placeholder="ex : 35000">
+          <div class="err" id="e-salaire" role="alert"></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-date">Date d'effet</label>
+          <input id="f-date" type="date">
+          <div class="err" id="e-date" role="alert"></div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:2px">
+        <label class="lbl" for="f-motif">Motif</label>
+        <select id="f-motif">
+          <option>Augmentation annuelle</option>
+          <option>Promotion</option>
+          <option>Rattrapage</option>
+          <option>Correction de saisie</option>
+          <option>Autre</option>
+        </select>
+      </div>
+
+      <div class="preview" aria-live="polite">
+        <div>
+          <div class="lbl">Salaire</div>
+          <div class="arrow" id="p-salaire">—</div>
+        </div>
+        <div>
+          <div class="lbl">CJM par jour</div>
+          <div class="arrow" id="p-cjm">—</div>
+        </div>
+      </div>
+      <div class="notice" id="n-info" hidden></div>
+
+      <div class="actions">
+        <button class="btn ghost" id="b-annuler" type="button">Annuler</button>
+        <button class="btn primary" id="b-enregistrer" type="submit" disabled>Enregistrer le salaire</button>
+      </div>
+    </form>
+    <div class="manual" id="manuel" hidden>Le CJM de ce collaborateur est saisi à la main : un nouveau salaire ne le modifie pas. <a href="#" id="l-recalc" style="color:var(--midnight);font-weight:600">Recalculer depuis le salaire</a></div>
+  </section>
+
+  <hr class="rule">
+
+  <section aria-labelledby="t-evo">
+    <div class="evo-head">
+      <h3 id="t-evo" style="margin:0">Évolution du salaire</h3>
+      <span class="sum" id="evo-sum"></span>
+    </div>
+    <div id="evo-body" style="margin-top:14px"></div>
+  </section>
+</main>
+<p class="note">Maquette : données d'exemple, rien n'est enregistré. Style repris du CRM (Outfit, bleu nuit, ombre rouge, angles droits).</p>
+
+<script>
+(function(){
+  var AUJ = '2026-12-01';
+  var HIST_BASE = [
+    {date:'2027-01-01', ancien:33995, nouveau:35000, motif:'Augmentation annuelle', auteur:'Maria-Jose P.', futur:true},
+    {date:'2026-01-01', ancien:32000, nouveau:33995, motif:'Augmentation annuelle', auteur:'Maria-Jose P.'},
+    {date:'2025-03-03', ancien:null,  nouveau:32000, motif:'Situation initiale (reprise)', auteur:'Système'}
+  ];
+  var etat = 'historique', hist = HIST_BASE.slice(), salaire = 33995, manuel = false, cjmManuel = 268.8;
+
+  var $ = function(id){return document.getElementById(id)};
+  var fmt = function(n,d){return n.toLocaleString('fr-FR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}).replace(/[\u202f\u00a0]/g,'\u00a0')};
+  var cjm = function(s){return Math.round(s/215*1.7*100)/100};
+  var d2 = function(iso){var p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0]};
+  var pct = function(a,b){return a?((b-a)/a*100):null};
+  var pctTxt = function(p){return p===null?'':(p>0?'+':'')+fmt(p,1)+' %'};
+  var cls = function(p){return p===null||Math.abs(p)<.05?'flat':(p>0?'up':'down')};
+
+  function courant(){ return hist.filter(function(h){return !h.futur}).slice(-0)[0] || null; }
+
+  function dessinerGraph(){
+    var pts = hist.slice().reverse().map(function(h){return {d:new Date(h.date).getTime(),s:h.nouveau,futur:!!h.futur}});
+    if(pts.length<3) return '';
+    var W=560,H=130,pl=58,pr=18,pt=16,pb=26;
+    var t0=pts[0].d, t1=Math.max(pts[pts.length-1].d, new Date(AUJ).getTime())+86400000*150;
+    var lo=Math.min.apply(0,pts.map(function(p){return p.s}))*0.97, hi=Math.max.apply(0,pts.map(function(p){return p.s}))*1.02;
+    var X=function(t){return pl+(t-t0)/(t1-t0)*(W-pl-pr)}, Y=function(s){return pt+(1-(s-lo)/(hi-lo))*(H-pt-pb)};
+    var plein='', tirets='', pts2='';
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i], nx=pts[i+1], x=X(p.d), y=Y(p.s), xe=nx?X(nx.d):X(Math.min(t1,new Date(AUJ).getTime()));
+      if(i===0) plein+='M'+x+','+y;
+      if(!p.futur){ plein+=' H'+(nx&&!nx.futur?xe:X(new Date(AUJ).getTime())); if(nx&&!nx.futur) plein+=' V'+Y(nx.s); }
+      if(nx&&nx.futur){ tirets='M'+X(new Date(AUJ).getTime())+','+y+' H'+X(nx.d)+' V'+Y(nx.s)+' H'+X(t1-86400000*60); }
+      pts2+='<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="'+(p.futur?'#fff':'#1C1F35')+'" stroke="'+(p.futur?'#3F6FE0':'#1C1F35')+'" stroke-width="2"/>';
+    }
+    var xa=X(new Date(AUJ).getTime());
+    return '<div class="chart"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Courbe en escalier du salaire dans le temps">'
+      +'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="#E5E5E5" stroke-width="2"/>'
+      +'<line x1="'+xa+'" x2="'+xa+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#FF3D2E" stroke-width="2" stroke-dasharray="3 3"/>'
+      +'<text x="'+(xa-5)+'" y="'+(pt+8)+'" text-anchor="end">aujourd\'hui</text>'
+      +'<path d="'+plein+'" fill="none" stroke="#1C1F35" stroke-width="2.5"/>'
+      +(tirets?'<path d="'+tirets+'" fill="none" stroke="#3F6FE0" stroke-width="2.5" stroke-dasharray="5 4"/>':'')
+      +pts2
+      +'<text x="2" y="'+(Y(hi/1.02)+4)+'">'+fmt(hi/1.02/1000,1)+' k€</text>'
+      +'<text x="2" y="'+(Y(lo/0.97)+4)+'">'+fmt(lo/0.97/1000,1)+' k€</text>'
+      +'<text x="'+pl+'" y="'+(H-8)+'">'+d2(hist[hist.length-1].date).slice(3)+'</text>'
+      +'<text x="'+(W-pr)+'" y="'+(H-8)+'" text-anchor="end">'+d2(hist[0].date).slice(3)+'</text>'
+      +'</svg></div>';
+  }
+
+  function dessinerEvo(){
+    var b=$('evo-body'), sum=$('evo-sum');
+    if(!hist.length){
+      sum.textContent='';
+      b.innerHTML='<div class="empty"><b>Aucune évolution enregistrée</b>Le salaire actuel est la situation de départ. Utilise « Modifier le salaire » pour garder la trace du prochain changement.</div>';
+      return;
+    }
+    var passes = hist.filter(function(h){return !h.futur}), prem = passes[passes.length-1], der = passes[0];
+    var tot = prem&&der&&prem!==der ? pct(prem.nouveau, der.nouveau) : null;
+    sum.textContent = tot!==null ? pctTxt(tot)+' depuis le '+d2(prem.date) : '';
+    var curDone=false;
+    var li = hist.map(function(h){
+      var p = pct(h.ancien,h.nouveau), k=''; var isCur=false;
+      if(h.futur) k='next'; else if(!curDone){k='cur';curDone=true;isCur=true;}
+      var cj = h.ancien? fmt(cjm(h.ancien),2)+' → '+fmt(cjm(h.nouveau),2)+' €/j' : fmt(cjm(h.nouveau),2)+' €/j';
+      return '<li class="'+k+'"><span class="dot" aria-hidden="true"></span>'
+        +'<div class="row1"><span class="date">'+d2(h.date)+'</span>'
+        +(h.futur?'<span class="tag next">À venir</span>':(isCur?'<span class="tag">Actuel</span>':''))
+        +(p!==null?'<span class="delta '+cls(p)+'">'+pctTxt(p)+'</span>':'')+'</div>'
+        +'<div class="amt">'+(h.ancien?'<s>'+fmt(h.ancien)+' €</s> → ':'')+'<b>'+fmt(h.nouveau)+' €</b> brut annuel</div>'
+        +'<div class="meta">CJM '+cj+' · '+h.motif+' · '+h.auteur+'</div></li>';
+    }).join('');
+    b.innerHTML = dessinerGraph()+'<ol class="tl">'+li+'</ol>';
+  }
+
+  function dessinerRemu(){
+    var cur = hist.filter(function(h){return !h.futur})[0];
+    $('v-salaire').innerHTML = fmt(salaire)+' <small>€</small>';
+    $('h-salaire').textContent = cur ? 'Depuis le '+d2(cur.date) : 'Aucun historique encore';
+    var c = manuel ? cjmManuel : cjm(salaire);
+    $('v-cjm').innerHTML = fmt(c,2)+' <small>€</small>';
+    $('h-cjm').textContent = manuel ? 'Saisi à la main' : 'Calculé : salaire / 215 × 1,7';
+    $('manuel').hidden = !manuel;
+  }
+
+  function majApercu(){
+    var v = parseFloat($('f-salaire').value), d = $('f-date').value, ok=true;
+    $('e-salaire').textContent=''; $('e-date').textContent='';
+    var info=$('n-info'); info.hidden=true; info.className='notice';
+    if(!(v>0)){ $('p-salaire').textContent='—'; $('p-cjm').textContent='—'; $('b-enregistrer').disabled=true; if($('f-salaire').value!=='') $('e-salaire').textContent='Saisis un montant supérieur à 0.'; return; }
+    if(v===salaire){ $('e-salaire').textContent='Ce montant est déjà le salaire actuel.'; ok=false; }
+    if(!d){ $('e-date').textContent='Choisis une date d\'effet.'; ok=false; }
+    var p=pct(salaire,v), c0 = manuel?cjmManuel:cjm(salaire), c1 = manuel?cjmManuel:cjm(v), dc=c1-c0;
+    $('p-salaire').innerHTML = '<s>'+fmt(salaire)+' €</s> → '+fmt(v)+' € <span class="delta '+cls(p)+'">'+pctTxt(p)+'</span>';
+    $('p-cjm').innerHTML = manuel ? fmt(c0,2)+' € <span class="delta flat">inchangé</span>' : '<s>'+fmt(c0,2)+' €</s> → '+fmt(c1,2)+' € <span class="delta '+cls(dc)+'">'+(dc>0?'+':'')+fmt(dc,2)+' €/j</span>';
+    if(d && d>AUJ){ info.hidden=false; info.textContent='S\'appliquera automatiquement le '+d2(d)+'. Le salaire affiché ne change pas avant cette date.'; }
+    else if(d && ok){ info.hidden=false; info.textContent='Pris en compte tout de suite. Les périodes de mission déjà passées gardent leur CJM.'; }
+    $('b-enregistrer').disabled=!ok;
+  }
+
+  function ouvrir(o){
+    $('form').hidden=!o; $('b-ouvrir').setAttribute('aria-expanded',o);
+    if(o){ $('f-salaire').value=''; $('f-date').value=AUJ; majApercu(); $('f-salaire').focus(); }
+  }
+
+  $('b-ouvrir').onclick=function(){ouvrir($('form').hidden)};
+  $('b-annuler').onclick=function(){ouvrir(false); $('b-ouvrir').focus()};
+  $('f-salaire').oninput=majApercu; $('f-date').oninput=majApercu;
+  $('form').onsubmit=function(e){
+    e.preventDefault();
+    var v=parseFloat($('f-salaire').value), d=$('f-date').value;
+    var entree={date:d, ancien:hist.length?hist.filter(function(h){return !h.futur})[0].nouveau:salaire, nouveau:v, motif:$('f-motif').value, auteur:'Toi', futur:d>AUJ};
+    hist.push(entree); hist.sort(function(a,b){return a.date<b.date?1:-1});
+    if(!entree.futur) salaire=v;
+    ouvrir(false); dessinerRemu(); dessinerEvo(); $('b-ouvrir').focus();
+  };
+  $('l-recalc').onclick=function(e){e.preventDefault(); manuel=false; dessinerRemu();};
+
+  var btns=document.querySelectorAll('.toolbar button');
+  btns.forEach(function(b){ b.onclick=function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed','false')}); b.setAttribute('aria-pressed','true');
+    etat=b.dataset.etat; salaire=33995; manuel=false; ouvrir(false);
+    hist = etat==='vide' ? [] : HIST_BASE.slice();
+    if(etat==='manuel') manuel=true;
+    dessinerRemu(); dessinerEvo();
+  };});
+
+  dessinerRemu(); dessinerEvo();
+  if(location.hash==='#form'){ ouvrir(true); $('f-salaire').value='35000'; $('f-date').value='2027-01-01'; majApercu(); }
+})();
+</script>
+</body>
+</html>

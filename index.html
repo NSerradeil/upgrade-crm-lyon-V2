@@ -133,6 +133,70 @@ tailwind.config = {
 
   tr[data-detail]:hover { box-shadow: inset 3px 0 0 #FFE500; }
 
+  /* Historique des salaires (fiche collaborateur, db/69) — repris de SPECS_CRM/maquette_historique_salaire.html.
+     Maquette pas encore validée officiellement : tout le visuel est ici (préfixe .hs-), facile à retoucher. */
+  .hs { --hs-line:#E5E5E5; --hs-muted:#6B7280; --hs-soft:#F6F6F8; --hs-up:#17805A; --hs-down:#B4361D; --hs-next:#3F6FE0; color:#1C1F35; }
+  .hs-lbl { font-size:10px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--hs-muted); margin-bottom:4px; }
+  .hs-h3 { margin:0; font-size:11px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:#1C1F35; }
+  .hs-remu { display:grid; grid-template-columns:1fr 1fr auto; gap:16px; align-items:end; }
+  .hs-val { font-size:26px; font-weight:700; line-height:1.1; }
+  .hs-val small { font-size:13px; font-weight:500; color:var(--hs-muted); margin-left:4px; }
+  .hs-hint { font-size:12px; color:var(--hs-muted); margin-top:4px; }
+  .hs-btn { font:inherit; font-size:14px; font-weight:600; padding:10px 16px; cursor:pointer; border:2px solid #1C1F35; background:#fff; color:#1C1F35; transition:transform .12s, box-shadow .12s; }
+  .hs-btn.primary { background:#1C1F35; color:#fff; box-shadow:4px 4px 0 #FF3D2E; }
+  .hs-btn.primary:hover { transform:translate(-1px,-1px); box-shadow:5px 5px 0 #FF3D2E; }
+  .hs-btn.primary:active { transform:translate(3px,3px); box-shadow:1px 1px 0 #FF3D2E; }
+  .hs-btn.ghost:hover { background:var(--hs-soft); }
+  .hs-btn.mini { font-size:12px; padding:3px 8px; border-width:1.5px; }
+  .hs-btn[disabled] { opacity:.4; cursor:not-allowed; box-shadow:none; }
+  .hs .hs-btn:focus-visible, .hs input:focus-visible, .hs select:focus-visible { outline:3px solid var(--hs-next); outline-offset:2px; }
+  .hs-form { margin-top:18px; border:2px solid #1C1F35; padding:18px; background:var(--hs-soft); }
+  .hs-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .hs-field { display:flex; flex-direction:column; }
+  .hs input, .hs select { font:inherit; font-size:14px; padding:10px 12px; border:2px solid var(--hs-line); background:#fff; color:#1C1F35; width:100%; border-radius:0; }
+  .hs input:focus, .hs select:focus { border-color:#1C1F35; outline:none; }
+  .hs-preview { margin-top:16px; display:grid; grid-template-columns:1fr 1fr; border:2px solid #1C1F35; background:#fff; }
+  .hs-preview > div { padding:12px 14px; }
+  .hs-preview > div + div { border-left:2px solid var(--hs-line); }
+  .hs-arrow { display:flex; align-items:baseline; gap:8px; font-size:18px; font-weight:700; flex-wrap:wrap; }
+  .hs-arrow s { font-weight:400; color:var(--hs-muted); font-size:14px; }
+  .hs-delta { font-size:12px; font-weight:700; padding:2px 6px; }
+  .hs-delta.up { color:var(--hs-up); background:#E6F4EE; }
+  .hs-delta.down { color:var(--hs-down); background:#FBE9E5; }
+  .hs-delta.flat { color:var(--hs-muted); background:#EEE; }
+  .hs-notice { margin-top:12px; font-size:13px; padding:9px 12px; border-left:4px solid var(--hs-next); background:#fff; }
+  .hs-notice.warn { border-color:#FF3D2E; }
+  .hs-actions { margin-top:16px; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
+  .hs-err { color:var(--hs-down); font-size:12px; margin-top:4px; min-height:16px; }
+  .hs-rule { border:0; border-top:2px solid var(--hs-line); margin:22px 0; }
+  .hs-evo-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .hs-sum { font-size:13px; color:var(--hs-muted); }
+  .hs-chart { margin:6px 0 18px; border:2px solid var(--hs-line); padding:10px 12px 6px; }
+  .hs-chart svg { display:block; width:100%; height:auto; }
+  .hs-chart text { font-family:'Outfit',sans-serif; font-size:11px; fill:var(--hs-muted); }
+  ol.hs-tl { list-style:none; margin:0; padding:0; position:relative; }
+  ol.hs-tl::before { content:""; position:absolute; left:7px; top:6px; bottom:6px; width:2px; background:var(--hs-line); }
+  .hs-tl li { position:relative; padding:0 0 20px 34px; }
+  .hs-tl li:last-child { padding-bottom:0; }
+  .hs-tl .hs-dot { position:absolute; left:0; top:4px; width:16px; height:16px; background:#1C1F35; border:3px solid #fff; box-shadow:0 0 0 2px #1C1F35; }
+  .hs-tl li.cur .hs-dot { background:#FF3D2E; }
+  .hs-tl li.next .hs-dot { background:#fff; box-shadow:0 0 0 2px var(--hs-next); }
+  .hs-tl li.next .hs-dot::after { content:""; position:absolute; inset:2px; border:2px dashed var(--hs-next); }
+  .hs-row1 { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .hs-date { font-weight:700; font-size:15px; }
+  .hs-tag { font-size:11px; font-weight:700; padding:2px 6px; background:#1C1F35; color:#fff; }
+  .hs-tag.next { background:var(--hs-next); }
+  .hs-amt { margin-top:4px; font-size:15px; }
+  .hs-amt s { color:var(--hs-muted); }
+  .hs-meta { margin-top:2px; font-size:13px; color:var(--hs-muted); }
+  .hs-empty { border:2px dashed var(--hs-line); padding:18px; font-size:14px; color:var(--hs-muted); }
+  .hs-empty b { color:#1C1F35; display:block; margin-bottom:2px; }
+  .hs-manual { margin-top:12px; font-size:13px; color:var(--hs-muted); }
+  @media (max-width:560px) {
+    .hs-remu { grid-template-columns:1fr 1fr; } .hs-remu .hs-btn { grid-column:1/-1; }
+    .hs-grid2, .hs-preview { grid-template-columns:1fr; } .hs-preview > div + div { border-left:0; border-top:2px solid var(--hs-line); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
@@ -2012,7 +2076,7 @@ function IntercoEditor({ contact, profile }) {
 }
 
 // Section « Collaborateur » des formulaires contact (statuts CDI / Freelance / Prestataire) — SPEC_agence_effectifs §5.6
-function CollabFields({ f, setF, partners }) {
+function CollabFields({ f, setF, partners, salaireVerrouille }) {
   const isCdi=f.statut==='Consultant CDI', isSt=['Freelance','Prestataire'].includes(f.statut);
   if(!isCdi&&!isSt) return null;
   const s=k=>e=>setF(v=>({...v,[k]:e.target.value}));
@@ -2025,7 +2089,10 @@ function CollabFields({ f, setF, partners }) {
       <Field label="Date d'entrée"><input type="date" value={f.date_entree||''} onChange={s('date_entree')} className={inputCls}/></Field>
       <Field label="Date de sortie"><input type="date" value={f.date_sortie||''} onChange={s('date_sortie')} className={inputCls}/></Field>
     </div>
-    {isCdi&&<Field label="Salaire brut annuel (€)"><input type="number" value={f.salaire_annuel||''} onChange={onSalaire} className={inputCls} placeholder="ex: 52000"/></Field>}
+    {/* db/69 : un salaire déjà saisi ne se modifie plus ici (on perdrait l'historique) mais depuis la fiche collaborateur. */}
+    {isCdi&&(salaireVerrouille
+      ? <Field label="Salaire brut annuel (€)"><div className={inputCls} style={{background:'#f5f5f5',color:'#555',borderRadius:0}} data-testid="salaire-verrouille">{Number(f.salaire_annuel).toLocaleString('fr-FR')} €</div><div className="text-xs text-slate mt-1">Pour le changer : onglet Agence › fiche du collaborateur › Infos › « Modifier le salaire » (l'historique est conservé).</div></Field>
+      : <Field label="Salaire brut annuel (€)"><input type="number" value={f.salaire_annuel||''} onChange={onSalaire} className={inputCls} placeholder="ex: 52000"/></Field>)}
     <Field label={<>CJM (€ / jour) <span className="text-slate font-normal normal-case">{f.cjm_manuel?'· saisi à la main':'· calculé = salaire / 215 × 1,7'}</span></>}>
       <div className="flex gap-2"><input type="number" value={f.cjm||''} onChange={onCjm} className={inputCls} placeholder="ex: 450"/>{isCdi&&f.cjm_manuel&&f.salaire_annuel&&<button type="button" onClick={recalc} className="px-2 text-xs border-2 border-neutral-200 hover:border-midnight whitespace-nowrap">Recalculer</button>}</div>
     </Field>
@@ -2042,6 +2109,7 @@ function ContactEditModal({ contact, profile, allProfiles, comptes, contacts, on
   const initCompteId=(()=>{const c=(comptes||[]).find(x=>x.nom&&x.nom===contact.groupe);return c?c.id:'';})();
   const [f,setF] = useState({ prenom:contact.prenom||'', nom:contact.nom||'', telephone:contact.telephone||'', email:contact.email||'', commentaires:contact.commentaires||'', statut:contact.statut||'Prospect', ville:contact.ville||'', role:contact.role||'', groupe:contact.groupe||'', employeur:contact.employeur||'', compte_id:initCompteId, responsable:contact.responsable||'', linkedin:contact.linkedin||'', ats:contact.ats||'', cjm:contact.cjm??'', agence:contact.agence||'', date_entree:contact.date_entree||'', date_sortie:contact.date_sortie||'', salaire_annuel:contact.salaire_annuel??'', cjm_manuel:!!contact.cjm_manuel, statut_rh:contact.statut_rh||'', statut_rh_depuis:contact.statut_rh_depuis||'', type_presta:contact.type_presta||'', manager_trigramme:contact.manager_trigramme||'' });
   const canEditAgence = peutAgirSurContact(profile);   // 06/11 : contacts libres (le référent ne bloque plus)
+  const salaireVerrouille = contact.statut==='Consultant CDI' && contact.salaire_annuel!=null;   // db/69
   const [saving,setSaving]=useState(false); const [err,setErr]=useState('');
   const s = k => e => setF(v=>({...v,[k]:e.target.value}));
   const save = async () => {
@@ -2051,6 +2119,8 @@ function ContactEditModal({ contact, profile, allProfiles, comptes, contacts, on
     if(['Consultant CDI','Freelance','Prestataire'].includes(f.statut)){
       Object.assign(upd,{ date_entree:f.date_entree||null, date_sortie:f.date_sortie||null, salaire_annuel:(f.salaire_annuel===''||f.salaire_annuel==null)?null:parseFloat(f.salaire_annuel), cjm_manuel:!!f.cjm_manuel, statut_rh:f.statut_rh||null, statut_rh_depuis:f.statut_rh?(f.statut_rh_depuis||getToday()):null, type_presta:f.statut==='Consultant CDI'?null:(f.statut==='Prestataire'?'sous_traitant':'freelance'), manager_trigramme:f.manager_trigramme||null });
       if(f.statut==='Consultant CDI'&&!f.cjm_manuel&&upd.salaire_annuel!=null) upd.cjm=AgenceCalc.cjmFromSalaire(upd.salaire_annuel);
+      // db/69 : salaire verrouillé → on ne le renvoie pas (évite d'écraser une évolution faite entre-temps par le bouton dédié).
+      if(salaireVerrouille&&f.statut==='Consultant CDI') delete upd.salaire_annuel;
     } else if(['Consultant CDI','Freelance','Prestataire'].includes(contact.statut)
               && !(f.statut==='Candidat'&&f.date_sortie)){
       // Sortie du périmètre agence (ex : un prestataire repassé Prospect) : les champs
@@ -2106,7 +2176,7 @@ function ContactEditModal({ contact, profile, allProfiles, comptes, contacts, on
         <Field label="Agence">{canEditAgence?<select value={f.agence||''} onChange={s('agence')} className={inputCls}><option value="Lyon">Lyon</option><option value="Paris">Paris</option><option value="Bordeaux">Bordeaux</option><option value="Nantes">Nantes</option></select>:<div className={inputCls} style={{background:'#f5f5f5',color:'#999',borderRadius:0}}>{contact.agence||'\u2014'}</div>}</Field>
       </div>
       {['Candidat','Consultant CDI','Freelance','Prestataire'].includes(f.statut)&&<Field label="ATS (lien candidat)"><input type="url" value={f.ats} onChange={s('ats')} className={inputCls} placeholder="Lien Recruitee"/></Field>}
-      <CollabFields f={f} setF={setF} partners={AgenceCalc.optionsPartners(contacts||[],allProfiles||[])}/>
+      <CollabFields f={f} setF={setF} salaireVerrouille={salaireVerrouille} partners={AgenceCalc.optionsPartners(contacts||[],allProfiles||[])}/>
       {f.statut==='Consultant CDI' && <IntercoEditor contact={contact} profile={profile} />}
       <Field label="Commentaires"><textarea rows={3} value={f.commentaires} onChange={s('commentaires')} className={inputCls+' resize-none'}/></Field>
       {err && <div className="text-xs text-coral-100 bg-coral-20 rounded px-3 py-2">{err}</div>}
@@ -4285,6 +4355,186 @@ function PositionnerModal({ contact, besoins, comptes, profile, onClose, onSaved
     </Modal>
   );
 }
+// ── Historique des salaires (SPEC_historique_salaire.md, db/69) ─────────────────────────────────────────
+// Visuel = SPECS_CRM/maquette_historique_salaire.html (classes .hs-* dans le <style> du haut). Maquette pas encore
+// validée officiellement par Nicolas : les libellés sont regroupés dans HS_TXT et le style dans les classes .hs-*.
+const HS_TXT={
+  titre:'Évolution du salaire', bouton:'Modifier le salaire', enregistrer:'Enregistrer le salaire', annuler:'Annuler',
+  motifs:['Augmentation annuelle','Promotion','Rattrapage','Correction de saisie','Autre'],
+  vide:'Aucune évolution enregistrée', videTexte:'Le salaire actuel est la situation de départ. Utilise « Modifier le salaire » pour garder la trace du prochain changement.',
+  indispo:'Historique indisponible pour le moment (la base n\'a pas encore reçu la mise à jour).',
+  futur:d=>`S'appliquera automatiquement le ${d}. Le salaire affiché ne change pas avant cette date.`,
+  immediat:'Pris en compte tout de suite. Les périodes de mission déjà passées gardent leur CJM.',
+  manuel:'Le CJM de ce collaborateur est saisi à la main : un nouveau salaire ne le modifie pas.',
+  recalc:'Recalculer depuis le salaire',
+};
+const hsFmt=(n,d=0)=>n==null?'—':Number(n).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/[  ]/g,' ');
+const hsPctTxt=p=>p==null?'':(p>0?'+':'')+hsFmt(p,1)+' %';
+const hsCls=p=>p==null||Math.abs(p)<.05?'flat':(p>0?'up':'down');
+function CourbeSalaire({ points, today }){
+  if(!points||points.length<3) return null;
+  const t=iso=>new Date(iso+'T00:00:00').getTime(), J=86400000, tAuj=t(today);
+  const pts=points.map(p=>({d:t(p.date),s:p.salaire,futur:p.aVenir}));
+  const W=560,H=130,pl=58,pr=18,pt=16,pb=26;
+  const t0=pts[0].d, t1=Math.max(pts[pts.length-1].d,tAuj)+J*150;
+  const sMin=Math.min(...pts.map(p=>p.s)), sMax=Math.max(...pts.map(p=>p.s));
+  const lo=sMin*0.97, hi=sMax*1.02;
+  const X=v=>pl+(v-t0)/(t1-t0)*(W-pl-pr), Y=s=>pt+(1-(s-lo)/(hi-lo||1))*(H-pt-pb);
+  let plein='', tirets='';
+  pts.forEach((p,i)=>{
+    const nx=pts[i+1];
+    if(i===0) plein+=`M${X(p.d)},${Y(p.s)}`;
+    if(!p.futur){ plein+=` H${nx&&!nx.futur?X(nx.d):X(tAuj)}`; if(nx&&!nx.futur) plein+=` V${Y(nx.s)}`; }
+    if(nx&&nx.futur) tirets=`M${X(tAuj)},${Y(p.s)} H${X(nx.d)} V${Y(nx.s)} H${X(t1-J*60)}`;
+  });
+  const xa=X(tAuj), mmaa=iso=>AgenceCalc.fmtJJMMAAAA(iso).slice(3);
+  return <div className="hs-chart"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Courbe en escalier du salaire dans le temps">
+    <line x1={pl} x2={W-pr} y1={H-pb} y2={H-pb} stroke="#E5E5E5" strokeWidth="2"/>
+    <line x1={xa} x2={xa} y1={pt} y2={H-pb} stroke="#FF3D2E" strokeWidth="2" strokeDasharray="3 3"/>
+    <text x={xa-5} y={pt+8} textAnchor="end">aujourd'hui</text>
+    <path d={plein} fill="none" stroke="#1C1F35" strokeWidth="2.5"/>
+    {tirets&&<path d={tirets} fill="none" stroke="#3F6FE0" strokeWidth="2.5" strokeDasharray="5 4"/>}
+    {pts.map((p,i)=><rect key={i} x={X(p.d)-4} y={Y(p.s)-4} width="8" height="8" fill={p.futur?'#fff':'#1C1F35'} stroke={p.futur?'#3F6FE0':'#1C1F35'} strokeWidth="2"/>)}
+    <text x="2" y={Y(sMax)+4}>{hsFmt(sMax/1000,1)} k€</text>
+    <text x="2" y={Y(sMin)+4}>{hsFmt(sMin/1000,1)} k€</text>
+    <text x={pl} y={H-8}>{mmaa(points[0].date)}</text>
+    <text x={W-pr} y={H-8} textAnchor="end">{mmaa(points[points.length-1].date)}</text>
+  </svg></div>;
+}
+function RemunerationCdi({ k, profile, canEdit, onRefresh }){
+  const [rows,setRows]=useState(null);           // null = chargement ; 'indispo' = table absente / erreur
+  const [ouvert,setOuvert]=useState(false);
+  const [fSal,setFSal]=useState(''); const [fDate,setFDate]=useState(TODAY); const [fMotif,setFMotif]=useState(HS_TXT.motifs[0]);
+  const [saving,setSaving]=useState(false); const [errSrv,setErrSrv]=useState('');
+  const btnRef=React.useRef(null), salRef=React.useRef(null);
+  const charger=useCallback(async()=>{
+    const {data,error}=await sb.from('contacts_remuneration_log')
+      .select('id,salaire_ancien,salaire_nouveau,cjm_ancien,cjm_nouveau,cjm_manuel,date_effet,motif,origine,auteur_nom,applique_le,annule_le,created_at')
+      .eq('contact_id',k.id).order('date_effet',{ascending:false}).order('created_at',{ascending:false});
+    if(error){ console.warn('historique salaire :',error.message); setRows('indispo'); return; }
+    setRows(data||[]);
+  },[k.id]);
+  useEffect(()=>{charger();},[charger,k.salaire_annuel,k.cjm]);
+  const frise=Array.isArray(rows)?AgenceCalc.friseSalaire(rows):[];
+  const actuel=frise.find(l=>l.actuel);
+  const aVenir=frise.find(l=>l.aVenir);
+  const resume=AgenceCalc.resumeSalaire(frise);
+  const salaire=k.salaire_annuel!=null?Number(k.salaire_annuel):null;
+  const manuel=!!k.cjm_manuel, cjm=k.cjm!=null?Number(k.cjm):null;
+  // Aperçu en direct (mêmes règles que crm_modifier_salaire : la base refait les contrôles).
+  const v=parseFloat(fSal), d=fDate;
+  let eSal='', eDate='', ok=v>0;
+  if(fSal!==''&&!(v>0)) eSal='Saisis un montant supérieur à 0.';
+  if(v>0&&salaire!=null&&Math.round(v*100)===Math.round(salaire*100)){ eSal='Ce montant est déjà le salaire actuel.'; ok=false; }
+  if(!d){ eDate='Choisis une date d\'effet.'; ok=false; }
+  if(d&&d>TODAY&&aVenir){ eDate=`Une évolution est déjà prévue le ${fmtDateFR(aVenir.date_effet)} : annule-la d'abord.`; ok=false; }
+  const pS=v>0?AgenceCalc.variationPct(salaire,v):null;
+  const c0=manuel?cjm:(salaire!=null?AgenceCalc.cjmFromSalaire(salaire):cjm), c1=manuel?cjm:(v>0?AgenceCalc.cjmFromSalaire(v):null);
+  const dc=(c1!=null&&c0!=null)?c1-c0:null;
+  const ouvrir=o=>{ setOuvert(o); setErrSrv(''); if(o){ setFSal(''); setFDate(TODAY); setFMotif(HS_TXT.motifs[0]); setTimeout(()=>salRef.current&&salRef.current.focus(),0);} else setTimeout(()=>btnRef.current&&btnRef.current.focus(),0); };
+  const enregistrer=async e=>{
+    e.preventDefault(); if(!ok||saving) return;
+    setSaving(true); setErrSrv('');
+    const {data,error}=await sb.rpc('crm_modifier_salaire',{p_contact:k.id,p_salaire:v,p_date_effet:d,p_motif:fMotif});
+    setSaving(false);
+    if(error){ setErrSrv(/crm_modifier_salaire|function|schema cache/i.test(error.message)&&!/^Salaire/.test(error.message)?'La base n\'a pas encore reçu la mise à jour (db/69) : réessaie plus tard.':error.message); return; }
+    toast(data&&data.a_venir?`Salaire enregistré, appliqué le ${fmtDateFR(d)}`:'Salaire mis à jour'+(manuel?' (CJM manuel inchangé)':''));
+    ouvrir(false); await charger(); onRefresh&&onRefresh();
+  };
+  const annulerFutur=async l=>{
+    if(!window.confirm(`Annuler l'évolution prévue le ${fmtDateFR(l.date_effet)} ?`)) return;
+    const {error}=await sb.rpc('crm_annuler_salaire_a_venir',{p_log:l.id});
+    if(error){ toast('Erreur : '+error.message,'error'); return; }
+    toast('Évolution annulée'); charger();
+  };
+  const recalculer=async e=>{
+    e.preventDefault(); if(salaire==null) return;
+    const {error}=await sb.from('contacts').update({cjm_manuel:false,cjm:AgenceCalc.cjmFromSalaire(salaire),updated_at:new Date().toISOString()}).eq('id',k.id);
+    if(error){ toast('Erreur : '+error.message,'error'); return; }
+    toast('CJM recalculé depuis le salaire'); onRefresh&&onRefresh();
+  };
+  const ligneMontant=l=>l.type==='efface'
+    ? <><s>{hsFmt(l.salaire_ancien)} €</s> → <b>salaire effacé</b></>
+    : l.type==='cjm'
+      ? <>CJM {l.cjm_ancien!=null&&<><s>{hsFmt(l.cjm_ancien,2)} €</s> → </>}<b>{hsFmt(l.cjm_nouveau,2)} €/j</b>{l.cjm_manuel?' (saisi à la main)':''}</>
+      : <>{l.salaire_ancien!=null&&<><s>{hsFmt(l.salaire_ancien)} €</s> → </>}<b>{hsFmt(l.salaire_nouveau)} €</b> brut annuel</>;
+  const ligneMeta=l=>{
+    const cj=l.type==='cjm'?null:(l.cjm_nouveau!=null?(l.cjm_ancien!=null&&l.cjm_ancien!==l.cjm_nouveau?`${hsFmt(l.cjm_ancien,2)} → ${hsFmt(l.cjm_nouveau,2)} €/j`:`${hsFmt(l.cjm_nouveau,2)} €/j`):null);
+    return [cj&&`CJM ${cj}`, l.motif, l.auteur_nom||'Système'].filter(Boolean).join(' · ');
+  };
+  return <div className="hs" data-testid="remuneration-cdi">
+    <section aria-labelledby={`hs-remu-${k.id}`}>
+      <div className="hs-remu">
+        <div>
+          <div className="hs-lbl" id={`hs-remu-${k.id}`}>Salaire brut annuel</div>
+          <div className="hs-val">{hsFmt(salaire)} <small>€</small></div>
+          <div className="hs-hint">{actuel?`Depuis le ${fmtDateFR(actuel.date_effet)}`:'Aucun historique encore'}</div>
+        </div>
+        <div>
+          <div className="hs-lbl">CJM par jour</div>
+          <div className="hs-val">{hsFmt(cjm,2)} <small>€</small></div>
+          <div className="hs-hint">{manuel?'Saisi à la main':'Calculé : salaire / 215 × 1,7'}</div>
+        </div>
+        {canEdit&&<button ref={btnRef} className="hs-btn ghost" type="button" aria-expanded={ouvert} aria-controls={`hs-form-${k.id}`} onClick={()=>ouvrir(!ouvert)}>{HS_TXT.bouton}</button>}
+      </div>
+      {ouvert&&<form className="hs-form" id={`hs-form-${k.id}`} onSubmit={enregistrer} noValidate>
+        <div className="hs-grid2">
+          <div className="hs-field">
+            <label className="hs-lbl" htmlFor={`hs-sal-${k.id}`}>Nouveau salaire brut annuel (€)</label>
+            <input ref={salRef} id={`hs-sal-${k.id}`} type="number" inputMode="decimal" min="1" step="1" placeholder="ex : 35000" value={fSal} onChange={e=>setFSal(e.target.value)}/>
+            <div className="hs-err" role="alert">{eSal}</div>
+          </div>
+          <div className="hs-field">
+            <label className="hs-lbl" htmlFor={`hs-date-${k.id}`}>Date d'effet</label>
+            <input id={`hs-date-${k.id}`} type="date" value={fDate} onChange={e=>setFDate(e.target.value)}/>
+            <div className="hs-err" role="alert">{eDate}</div>
+          </div>
+        </div>
+        <div className="hs-field" style={{marginTop:2}}>
+          <label className="hs-lbl" htmlFor={`hs-motif-${k.id}`}>Motif</label>
+          <select id={`hs-motif-${k.id}`} value={fMotif} onChange={e=>setFMotif(e.target.value)}>{HS_TXT.motifs.map(m=><option key={m}>{m}</option>)}</select>
+        </div>
+        <div className="hs-preview" aria-live="polite">
+          <div><div className="hs-lbl">Salaire</div><div className="hs-arrow">{v>0?<><s>{hsFmt(salaire)} €</s> → {hsFmt(v)} € {pS!=null&&<span className={`hs-delta ${hsCls(pS)}`}>{hsPctTxt(pS)}</span>}</>:'—'}</div></div>
+          <div><div className="hs-lbl">CJM par jour</div><div className="hs-arrow">{v>0?(manuel?<>{hsFmt(c0,2)} € <span className="hs-delta flat">inchangé</span></>:<><s>{hsFmt(c0,2)} €</s> → {hsFmt(c1,2)} € {dc!=null&&<span className={`hs-delta ${hsCls(dc)}`}>{(dc>0?'+':'')+hsFmt(dc,2)} €/j</span>}</>):'—'}</div></div>
+        </div>
+        {d&&ok&&<div className="hs-notice">{d>TODAY?HS_TXT.futur(fmtDateFR(d)):HS_TXT.immediat}</div>}
+        {errSrv&&<div className="hs-notice warn" role="alert">{errSrv}</div>}
+        <div className="hs-actions">
+          <button className="hs-btn ghost" type="button" onClick={()=>ouvrir(false)}>{HS_TXT.annuler}</button>
+          <button className="hs-btn primary" type="submit" disabled={!ok||saving}>{saving?'Enregistrement…':HS_TXT.enregistrer}</button>
+        </div>
+      </form>}
+      {manuel&&<div className="hs-manual">{HS_TXT.manuel} {canEdit&&salaire!=null&&<a href="#" onClick={recalculer} style={{color:'#1C1F35',fontWeight:600}}>{HS_TXT.recalc}</a>}</div>}
+    </section>
+    <hr className="hs-rule"/>
+    <section aria-labelledby={`hs-evo-${k.id}`}>
+      <div className="hs-evo-head">
+        <h3 className="hs-h3" id={`hs-evo-${k.id}`}>{HS_TXT.titre}</h3>
+        {resume&&<span className="hs-sum">{hsPctTxt(resume.pct)} depuis le {fmtDateFR(resume.depuis)}</span>}
+      </div>
+      <div style={{marginTop:14}}>
+        {rows===null?<div className="hs-sum">Chargement…</div>
+        :rows==='indispo'?<div className="hs-empty">{HS_TXT.indispo}</div>
+        :!frise.length?<div className="hs-empty"><b>{HS_TXT.vide}</b>{HS_TXT.videTexte}</div>
+        :<>
+          <CourbeSalaire points={AgenceCalc.pointsCourbeSalaire(frise)} today={TODAY}/>
+          <ol className="hs-tl">{frise.map(l=><li key={l.id} className={l.aVenir?'next':(l.actuel?'cur':'')}>
+            <span className="hs-dot" aria-hidden="true"></span>
+            <div className="hs-row1">
+              <span className="hs-date">{fmtDateFR(l.date_effet)}</span>
+              {l.aVenir?<span className="hs-tag next">À venir</span>:(l.actuel?<span className="hs-tag">Actuel</span>:null)}
+              {l.pct!=null&&<span className={`hs-delta ${hsCls(l.pct)}`}>{hsPctTxt(l.pct)}</span>}
+              {l.aVenir&&canEdit&&<button type="button" className="hs-btn ghost mini" onClick={()=>annulerFutur(l)}>Annuler</button>}
+            </div>
+            <div className="hs-amt">{ligneMontant(l)}</div>
+            <div className="hs-meta">{ligneMeta(l)}</div>
+          </li>)}</ol>
+        </>}
+      </div>
+    </section>
+  </div>;
+}
 function CollabDetail({ collab: k, missions, missionPeriods, histMissions, contacts, taches, besoins, comptes, profile, allProfiles, onClose, onRefresh, onNavToContact }) {
   const [sub,setSub]=useState('mission');
   const [edit,setEdit]=useState(false);
@@ -4394,10 +4644,11 @@ function CollabDetail({ collab: k, missions, missionPeriods, histMissions, conta
       </div>)}</Panneau>}
       {sub==='interco'&&k.isCdi&&<Panneau id="interco"><IntercoEditor contact={k} profile={profile}/></Panneau>}
       {sub==='infos'&&<Panneau id="infos"><div>
+        {/* db/69 : salaire + CJM + « Modifier le salaire » + frise « Évolution » (CDI, actifs et sortis). */}
+        {k.isCdi&&<div className="pt-3 pb-5 mb-3 border-b-2 border-neutral-100"><RemunerationCdi k={k} profile={profile} canEdit={canEdit} onRefresh={onRefresh}/></div>}
         <Row l="Date d'entrée" v={fmtDateFR(k.date_entree)}/>
         {k.date_sortie&&<Row l="Date de sortie" v={fmtDateFR(k.date_sortie)}/>}
-        {k.isCdi&&<Row l="Salaire brut annuel" v={fmtEur0(k.salaire_annuel)}/>}
-        <Row l="CJM" v={<>{fmtEur0(k.cjm)} <span className="text-xs text-slate">{k.cjm_manuel?'(manuel)':'(calculé)'}</span></>}/>
+        {!k.isCdi&&<Row l="CJM" v={<>{fmtEur0(k.cjm)} <span className="text-xs text-slate">{k.cjm_manuel?'(manuel)':'(calculé)'}</span></>}/>}
         <Row l={k.isCdi?'Partner responsable':'Commercial'} v={k.isCdi&&peutChangerPartner
           ? <select value={k.manager_trigramme||''} disabled={savingPartner} onChange={e=>changerPartner(e.target.value)} className="text-sm border-2 border-neutral-200 px-2 py-1 focus:outline-none focus:border-midnight" style={{maxWidth:220}}>
               <option value="">— aucun —</option>
@@ -10438,6 +10689,18 @@ function App() {
         if(errs>0){ toast(`${errs} alerte${errs>1?'s':''} fin de mission en échec (voir console)`,'error'); }
       } finally { alertesInFlightRef.current=false; }
     })();
+  },[data,profile,viewAs]);
+
+  // db/69 : applique les évolutions de salaire « à venir » arrivées à échéance (une fois par jour et par session,
+  // en plus du tick quotidien du Mac mini). Idempotent côté base ; base pas encore à jour → ignoré en silence.
+  const salairesEchusRef=React.useRef('');
+  useEffect(()=>{
+    if(!data||!profile||viewAs||salairesEchusRef.current===TODAY) return;
+    salairesEchusRef.current=TODAY;
+    sb.rpc('crm_appliquer_salaires_echus').then(({data:n,error})=>{
+      if(error){ console.warn('salaires à échéance :',error.message); return; }
+      if(n>0){ toast(`${n} évolution${n>1?'s':''} de salaire appliquée${n>1?'s':''} (date d'effet atteinte)`); fetchAll(); }
+    });
   },[data,profile,viewAs]);
 
   const savePrefs=useCallback(async(newPrefs)=>{
